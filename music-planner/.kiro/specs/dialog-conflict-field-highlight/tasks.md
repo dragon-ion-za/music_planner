@@ -1,4 +1,4 @@
-# Implementation Plan: Dialog Conflict Field Highlight
+﻿# Implementation Plan: Dialog Conflict Field Highlight
 
 ## Overview
 
@@ -73,6 +73,14 @@ Build the pure helpers first (song resolution, payload canonicalization, highlig
 - [x] 4. Final checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
+- [ ] 5. Show the unknown song error on the slot field
+  - [-] 5.1 Make the "Unknown song number." error render
+    - The `mat-error` in `add-service-dialog.component.html` never shows because the slot `ngModel` control is never invalid. Attach the case-insensitive `repertoireValidatorFn()` (as a validator directive or equivalent template-driven approach) so the control is invalid for an unknown song, or mark the field as errored when `submitAttempted && isUnknownSong(slot)`, so the error text appears after a Save attempt
+    - Blank and `N/A` in any case stay valid; known songs in any case stay valid
+    - Save stays blocked for an unknown song
+    - Update the unknown-song test in `add-service-dialog.component.spec.ts` to assert the `Unknown song number.` text is in the DOM after Save
+    - _Requirements: 5.4, 5.5_
+
 ## Notes
 
 - Tasks marked with `*` are optional and can be skipped for a faster MVP
@@ -88,7 +96,8 @@ Build the pure helpers first (song resolution, payload canonicalization, highlig
     { "id": 0, "tasks": ["1.1", "1.2"] },
     { "id": 1, "tasks": ["1.3", "1.5", "3.1"] },
     { "id": 2, "tasks": ["1.4", "1.6", "3.2"] },
-    { "id": 3, "tasks": ["3.3"] }
+    { "id": 3, "tasks": ["3.3"] },
+    { "id": 4, "tasks": ["5.1"] }
   ]
 }
 ```

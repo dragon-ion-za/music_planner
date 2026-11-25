@@ -355,6 +355,22 @@ describe('AddServiceDialogComponent', () => {
       expect(component.isUnknownSong(slot('orchestra2'))).toBeTrue();
     });
 
+    it('renders the Unknown song number. error only for unknown songs after Save', async () => {
+      api.createService.and.returnValue(of({} as Service));
+      component.serviceType = 'Sunday Service';
+      await type('orchestra1', 'a10');
+      await type('orchestra3', 'N/A');
+      await clickSave();
+      expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('Unknown song number.');
+      await type('orchestra2', 'ZZZ999');
+      await clickSave();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+      expect(text).toContain('Unknown song number.');
+      expect(text.split('Unknown song number.').length - 1).toBe(1);
+    });
+
     it('filterOptions returns A1* entries and none for empty text', () => {
       const s = slot('orchestra1');
       s.songNumber = 'a1';

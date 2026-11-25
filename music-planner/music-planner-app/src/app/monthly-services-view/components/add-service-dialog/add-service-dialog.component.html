@@ -45,7 +45,7 @@
             <input matInput
                    [(ngModel)]="slot.songNumber"
                    [name]="slot.slotKey"
-                   [matAutocomplete]="auto"
+                   [matAutocomplete]="auto"`n                   [errorStateMatcher]="unknownSongMatcher"
                    (ngModelChange)="filterOptions(slot)"
                    (blur)="onSongBlur(slot)"
                    placeholder="Song number">

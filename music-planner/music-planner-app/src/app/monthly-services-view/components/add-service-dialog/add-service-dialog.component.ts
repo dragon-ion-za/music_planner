@@ -8,7 +8,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
-import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
+import { DateAdapter, ErrorStateMatcher, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -91,6 +91,14 @@ export class AddServiceDialogComponent implements OnInit {
   serviceDate: moment.Moment | null = null;
   serviceType: string = '';
   submitAttempted: boolean = false;
+
+  /** Marks a slot input as errored after a Save attempt when its text is an unknown song. */
+  readonly unknownSongMatcher: ErrorStateMatcher = {
+    isErrorState: (control) =>
+      this.submitAttempted &&
+      normalizeSongInput(control?.value ?? '') !== null &&
+      resolveSongNumber(control?.value ?? '', this.songLookup) === null,
+  };
 
   // --- slot state ---
   slotStates: SlotState[] = [];
