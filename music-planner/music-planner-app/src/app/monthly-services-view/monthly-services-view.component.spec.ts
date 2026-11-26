@@ -12,6 +12,7 @@ import { AuthErrorState } from './../auth-error-state.service';
 import { ServicesApiService } from './services/services-api.service';
 import { ConflictDetectionService } from './services/conflict-detection.service';
 import { SlotSwapService } from './services/slot-swap.service';
+import { CsvExportService, NoSongsScheduledError } from './services/csv-export.service';
 import { Service, ServiceViewModel } from './models/service.model';
 
 describe('MonthlyServicesViewComponent openEditServiceDialog', () => {
@@ -183,5 +184,130 @@ describe('MonthlyServicesViewComponent servicePairs', () => {
 
     expect(component.servicePairs).toEqual([]);
     expect(component.error).toBeTruthy();
+  });
+});
+
+describe('MonthlyServicesViewComponent CSV export', () => {
+  const makeService = (id: string, serviceDate: string, songId: string | null = null): Service => ({
+    id,
+    congregationId: 'c1',
+    serviceDate,
+    serviceType: 'Service',
+    serviceSlots: [{
+      id: `${id}-slot`,
+      serviceId: id,
+      slotTemplateId: 't1',
+      songId,
+      slotTemplate: { slotKey: 'orchestra1', category: 'orchestra', displayOrder: 1 },
+      song: null,
+    }],
+  });
+
+  const mayServices = [
+    makeService('wed1', '2024-05-01', 'songA'),
+    makeService('sun1', '2024-05-05', 'songB'),
+  ];
+  const juneServices = [makeService('jun1', '2024-06-02', 'songC')];
+
+  let snackBar: jasmine.SpyObj<MatSnackBar>;
+  let csvExport: jasmine.SpyObj<CsvExportService>;
+  let swapService: jasmine.SpyObj<SlotSwapService>;
+  let fixture: ComponentFixture<MonthlyServicesViewComponent>;
+  let component: MonthlyServicesViewComponent;
+
+  beforeEach(() => {
+    const api = jasmine.createSpyObj<ServicesApiService>('ServicesApiService', ['getServices']);
+    // The display-range request starts on the first day of the selected month.
+    api.getServices.and.callFake((from: string) =>
+      of(from === '2024-06-01' ? juneServices : from === '2024-05-01' ? mayServices : []));
+    const conflicts = jasmine.createSpyObj<ConflictDetectionService>('ConflictDetectionService', ['buildConflictMap']);
+    conflicts.buildConflictMap.and.returnValue({});
+    swapService = jasmine.createSpyObj<SlotSwapService>('SlotSwapService', ['swap', 'swapWithinService']);
+    snackBar = jasmine.createSpyObj<MatSnackBar>('MatSnackBar', ['open']);
+    csvExport = jasmine.createSpyObj<CsvExportService>('CsvExportService', ['exportToCsv']);
+    csvExport.exportToCsv.and.returnValue({ fileName: 'schedule-2024-05.csv', rowCount: 2 });
+
+    TestBed.configureTestingModule({
+      imports: [MonthlyServicesViewComponent],
+      providers: [
+        provideNoopAnimations(),
+        { provide: MatDialog, useValue: jasmine.createSpyObj('MatDialog', ['open']) },
+        { provide: MatSnackBar, useValue: snackBar },
+        { provide: AuthService, useValue: { error$: of() } },
+        { provide: AuthErrorState, useValue: { message$: of(), clear: () => {} } },
+        { provide: ServicesApiService, useValue: api },
+        { provide: ConflictDetectionService, useValue: conflicts },
+        { provide: SlotSwapService, useValue: swapService },
+        { provide: CsvExportService, useValue: csvExport },
+      ],
+    });
+    // MatSnackBarModule (imported by the component) re-provides MatSnackBar, so override it.
+    TestBed.overrideProvider(MatSnackBar, { useValue: snackBar });
+    fixture = TestBed.createComponent(MonthlyServicesViewComponent);
+    component = fixture.componentInstance;
+    component.selectedMonth = moment('2024-05-01').startOf('month');
+    fixture.detectChanges();
+    fixture.detectChanges();
+  });
+
+  const buttons = (): HTMLButtonElement[] =>
+    Array.from(fixture.nativeElement.querySelectorAll('.toolbar button'));
+  const exportButton = () => buttons().find(b => b.textContent?.includes('Export CSV'))!;
+
+  it('renders the Export CSV button directly after the Add Service button', () => {
+    const all = buttons();
+    const addIdx = all.findIndex(b => b.textContent?.includes('Add Service'));
+    expect(addIdx).toBeGreaterThanOrEqual(0);
+    expect(all[addIdx + 1]).toBe(exportButton());
+    expect(exportButton().disabled).toBeFalse();
+  });
+
+  it('calls exportToCsv on click and shows a snackbar containing the file name', () => {
+    exportButton().click();
+
+    expect(csvExport.exportToCsv).toHaveBeenCalledOnceWith(component.displayServices, component.selectedMonth);
+    expect(snackBar.open).toHaveBeenCalledTimes(1);
+    expect(snackBar.open.calls.mostRecent().args[0]).toContain('schedule-2024-05.csv');
+  });
+
+  it('exports the new month\'s services after onMonthChange', () => {
+    const june = moment('2024-06-01').startOf('month');
+    component.onMonthChange(june);
+    component.onExportClicked();
+
+    const [services, month] = csvExport.exportToCsv.calls.mostRecent().args;
+    expect(services.map(s => s.id)).toEqual(['jun1']);
+    expect(month.isSame(june, 'month')).toBeTrue();
+  });
+
+  it('exports the swapped songs after onSlotDropped', () => {
+    const [wed, sun] = component.displayServices;
+    const source = wed.serviceSlots[0];
+    const target = sun.serviceSlots[0];
+    spyOn(component as any, 'findSlotAtPoint').and.returnValue(target);
+    swapService.swap.and.returnValue(of([
+      makeService('wed1', '2024-05-01', 'songB'),
+      makeService('sun1', '2024-05-05', 'songA'),
+    ] as [Service, Service]));
+
+    component.onSlotDropped({ slot: source, point: { x: 0, y: 0 } });
+    component.onExportClicked();
+
+    const [services] = csvExport.exportToCsv.calls.mostRecent().args;
+    expect(services.map(s => s.serviceSlots[0].songId)).toEqual(['songB', 'songA']);
+  });
+
+  it('shows the no-songs message when NoSongsScheduledError is thrown', () => {
+    csvExport.exportToCsv.and.throwError(new NoSongsScheduledError());
+    component.onExportClicked();
+
+    expect(snackBar.open.calls.mostRecent().args[0]).toBe('No songs are scheduled to export.');
+  });
+
+  it('shows the generic failure message for any other error', () => {
+    csvExport.exportToCsv.and.throwError(new Error('boom'));
+    component.onExportClicked();
+
+    expect(snackBar.open.calls.mostRecent().args[0]).toBe('Failed to export CSV. Please try again.');
   });
 });

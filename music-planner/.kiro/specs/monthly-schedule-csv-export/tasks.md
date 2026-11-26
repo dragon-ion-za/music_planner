@@ -70,7 +70,7 @@ The export is built from pure functions first (CSV codec, row builder), then wra
     - Put in `monthly-services-view.component.spec.ts`
     - **Validates: Requirements 1.3, 1.4, 1.5**
 
-  - [~] 4.3 Write component unit tests
+  - [x] 4.3 Write component unit tests
     - Button renders next to Add Service
     - Click calls `exportToCsv` and shows a snackbar containing the file name
     - After `onMonthChange` and after `onSlotDropped`, the export receives the updated `displayServices`
