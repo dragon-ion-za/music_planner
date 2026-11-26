@@ -25,7 +25,7 @@ The export is built from pure functions first (CSV codec, row builder), then wra
     - _Requirements: 5.1, 5.2, 5.4_
 
 - [ ] 2. Implement CsvExportService
-  - [~] 2.1 Implement `csv-export.service.ts`
+  - [x] 2.1 Implement `csv-export.service.ts`
     - Add `NoSongsScheduledError` class
     - Implement `buildExportRows(services)`: iterate `service.slotGroups`, skip slots with `songId === null`, map fields (`getSlotLabel` for slot number, empty string for missing name or translation), stable sort by `serviceDate` ascending
     - Implement `buildExportFileName(month)` returning `schedule-YYYY-MM.csv`
