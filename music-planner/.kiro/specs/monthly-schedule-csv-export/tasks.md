@@ -49,7 +49,7 @@ The export is built from pure functions first (CSV codec, row builder), then wra
     - **Property 5: Export file name is derived from the displayed month**
     - **Validates: Requirements 6.1**
 
-  - [~] 2.6 Write unit tests for CsvExportService
+  - [x] 2.6 Write unit tests for CsvExportService
     - Header row equals the seven expected column names
     - Encoded output starts with the BOM
     - `buildExportFileName` for March 2025 returns `schedule-2025-03.csv`
