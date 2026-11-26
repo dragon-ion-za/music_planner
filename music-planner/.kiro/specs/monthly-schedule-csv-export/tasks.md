@@ -18,7 +18,7 @@ The export is built from pure functions first (CSV codec, row builder), then wra
     - Put in `services/csv.util.spec.ts`
     - **Validates: Requirements 5.1, 5.2, 5.4, 5.5**
 
-  - [~] 1.3 Write unit tests for csv.util
+  - [x] 1.3 Write unit tests for csv.util
     - A fixed CSV string parses to the expected rows
     - Fields with commas, quotes and line breaks are quoted and escaped; plain fields are not
     - Lines are separated by CRLF
