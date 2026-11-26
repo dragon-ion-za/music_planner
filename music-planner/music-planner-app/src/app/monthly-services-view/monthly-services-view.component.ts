@@ -15,6 +15,7 @@ import { AuthErrorState } from '../auth-error-state.service';
 import { ServicesApiService } from './services/services-api.service';
 import { ConflictDetectionService } from './services/conflict-detection.service';
 import { SlotSwapService } from './services/slot-swap.service';
+import { CsvExportService, NoSongsScheduledError } from './services/csv-export.service';
 import { buildServiceRows } from './services/service-rows.util';
 import { MonthNavigatorComponent } from './components/month-navigator/month-navigator.component';
 import { ServiceCardComponent } from './components/service-card/service-card.component';
@@ -65,8 +66,26 @@ export class MonthlyServicesViewComponent implements OnInit {
     private authErrors: AuthErrorState,
     private snackBar: MatSnackBar,
     private cdr: ChangeDetectorRef,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private csvExportService: CsvExportService
   ) {}
+
+  get exportDisabled(): boolean {
+    return this.loading || this.displayServices.length === 0 || this.authError || !!this.error;
+  }
+
+  onExportClicked(): void {
+    try {
+      const { fileName } = this.csvExportService.exportToCsv(this.displayServices, this.selectedMonth);
+      this.snackBar.open(`Exported ${fileName}`, 'Dismiss', { duration: 4000 });
+    } catch (e) {
+      if (e instanceof NoSongsScheduledError) {
+        this.snackBar.open('No songs are scheduled to export.', 'Dismiss', { duration: 4000 });
+      } else {
+        this.snackBar.open('Failed to export CSV. Please try again.', 'Dismiss', { duration: 4000 });
+      }
+    }
+  }
 
   ngOnInit(): void {
     // Surface Auth0 SDK authentication failures (e.g. a failed or cancelled

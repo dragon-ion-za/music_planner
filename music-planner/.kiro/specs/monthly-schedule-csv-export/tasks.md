@@ -56,11 +56,11 @@ The export is built from pure functions first (CSV codec, row builder), then wra
     - `exportToCsv` throws `NoSongsScheduledError` and does not download when no slot has a song
     - _Requirements: 3.1, 5.3, 6.1, 7.3_
 
-- [~] 3. Checkpoint - Ensure all tests pass
+- [x] 3. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 4. Wire the export into the Monthly Services View
-  - [~] 4.1 Add Export_Button and handler to the component
+  - [x] 4.1 Add Export_Button and handler to the component
     - In `monthly-services-view.component.ts`: inject `CsvExportService`, add `exportDisabled` getter (loading, empty `displayServices`, `authError`, or `error`) and `onExportClicked()` with snackbar feedback (success with file name, "No songs are scheduled to export." for `NoSongsScheduledError`, generic failure otherwise)
     - In `monthly-services-view.component.html`: add the `Export CSV` button next to Add Service, bound to `exportDisabled`
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 2.4, 2.5, 7.1, 7.2, 7.3_

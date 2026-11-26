@@ -5,6 +5,7 @@
       (monthChange)="onMonthChange($event)"
     ></app-month-navigator>
     <button mat-raised-button color="primary" (click)="openAddServiceDialog()">Add Service</button>
+    <button mat-raised-button (click)="onExportClicked()" [disabled]="exportDisabled">Export CSV</button>
   </div>
 
   <mat-spinner *ngIf="loading" diameter="48" class="spinner"></mat-spinner>
