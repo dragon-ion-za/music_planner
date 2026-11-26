@@ -77,7 +77,7 @@ The export is built from pure functions first (CSV codec, row builder), then wra
     - `NoSongsScheduledError` shows the no-songs message; any other error shows the generic failure message
     - _Requirements: 1.1, 1.2, 2.4, 2.5, 7.1, 7.2, 7.3_
 
-- [~] 5. Final checkpoint - Ensure all tests pass
+- [x] 5. Final checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes

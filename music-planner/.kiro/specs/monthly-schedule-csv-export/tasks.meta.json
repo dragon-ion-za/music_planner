@@ -1,0 +1,111 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Add `ExportRow` model and `csv.util.ts`": [
+      {
+        "executionId": "b7484cc2-c089-468f-b207-3380b91bfba7",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1795719788336
+      },
+      {
+        "executionId": "b7484cc2-c089-468f-b207-3380b91bfba7",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1795719796305
+      }
+    ],
+    "1.3 Write unit tests for csv.util": [
+      {
+        "executionId": "b7484cc2-c089-468f-b207-3380b91bfba7",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1795719789071
+      },
+      {
+        "executionId": "b7484cc2-c089-468f-b207-3380b91bfba7",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1795719970547
+      }
+    ],
+    "2.1 Implement `csv-export.service.ts`": [
+      {
+        "executionId": "b7484cc2-c089-468f-b207-3380b91bfba7",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1795719789194
+      },
+      {
+        "executionId": "b7484cc2-c089-468f-b207-3380b91bfba7",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1795719841723
+      }
+    ],
+    "2.6 Write unit tests for CsvExportService": [
+      {
+        "executionId": "b7484cc2-c089-468f-b207-3380b91bfba7",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1795719789285
+      },
+      {
+        "executionId": "b7484cc2-c089-468f-b207-3380b91bfba7",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1795720096215
+      }
+    ],
+    "3. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "b7484cc2-c089-468f-b207-3380b91bfba7",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1795719789398
+      },
+      {
+        "executionId": "b7484cc2-c089-468f-b207-3380b91bfba7",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1795720179495
+      },
+      {
+        "executionId": "b7484cc2-c089-468f-b207-3380b91bfba7",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1795720214694
+      }
+    ],
+    "4.1 Add Export_Button and handler to the component": [
+      {
+        "executionId": "b7484cc2-c089-468f-b207-3380b91bfba7",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1795719789496
+      },
+      {
+        "executionId": "b7484cc2-c089-468f-b207-3380b91bfba7",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1795720221862
+      }
+    ],
+    "4.3 Write component unit tests": [
+      {
+        "executionId": "b7484cc2-c089-468f-b207-3380b91bfba7",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1795719789596
+      },
+      {
+        "executionId": "b7484cc2-c089-468f-b207-3380b91bfba7",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1795720281729
+      }
+    ],
+    "5. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "b7484cc2-c089-468f-b207-3380b91bfba7",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1795719789682
+      },
+      {
+        "executionId": "b7484cc2-c089-468f-b207-3380b91bfba7",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1795720799779
+      },
+      {
+        "executionId": "b7484cc2-c089-468f-b207-3380b91bfba7",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1795720826752
+      }
+    ]
+  }
+}
