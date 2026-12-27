@@ -53,8 +53,8 @@ Build the import bottom-up. First the models and pure parsing and planning funct
     - `dateRange` returns the earliest and latest date, and `null` for no rows
     - _Requirements: 2.5, 3.1, 4.1, 5.1, 9.5_
 
-- [ ] 3. Implement import planning
-  - [-] 3.1 Implement `planImport` in `services/schedule-import.util.ts`
+- [x] 3. Implement import planning
+  - [x] 3.1 Implement `planImport` in `services/schedule-import.util.ts`
     - Skip rows with a song not in `knownSongs` (reason `Unknown hymn <number>`) and rows whose date matches more than one existing service
     - Zero matches gives a `create` with `null` in the nine orchestra and choir slots; one match gives an `update` carrying the service id and the existing orchestra and choir values from `slotsFromService`
     - Build payloads with `buildServicePayload` so they have 14 slots in template order; empty hymn cells become `null`
@@ -70,11 +70,11 @@ Build the import bottom-up. First the models and pure parsing and planning funct
     - **Property 12: Re-importing the same file changes nothing**
     - **Validates: Requirements 9.4**
 
-- [~] 4. Checkpoint - Ensure all tests pass
+- [x] 4. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 5. Implement `ScheduleImportService`
-  - [~] 5.1 Create `services/schedule-import.service.ts`
+  - [-] 5.1 Create `services/schedule-import.service.ts`
     - `readFile(file)` reads UTF-8 text and rejects on read error
     - `prepare(file)` reads, parses, calls `getServices` once with `dateRange` before any write, runs `planImport` with known songs from `src/assets/repertoire.json`, and returns an `ImportPreview`; file-level errors surface as `ScheduleImportFileError`; with no valid rows it skips `getServices`
     - `apply(plan)` runs operations in order with `concatMap`, catches errors per row, and builds an `ImportResult` including `plan.skipped`
