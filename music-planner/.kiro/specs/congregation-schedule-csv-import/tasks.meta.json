@@ -1,0 +1,73 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Add import models and sample test data": [
+      {
+        "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1798364910453
+      },
+      {
+        "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1798364917186
+      }
+    ],
+    "2.1 Implement parsing in `services/schedule-import.util.ts`": [
+      {
+        "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1798364911077
+      }
+    ],
+    "3.1 Implement `planImport` in `services/schedule-import.util.ts`": [
+      {
+        "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1798364911185
+      }
+    ],
+    "4. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1798364911278
+      }
+    ],
+    "5.1 Create `services/schedule-import.service.ts`": [
+      {
+        "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1798364911345
+      }
+    ],
+    "6.1 Create `components/import-confirm-dialog/` (ts, html, css)": [
+      {
+        "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1798364911428
+      }
+    ],
+    "6.2 Create `components/import-summary-dialog/` (ts, html, css)": [
+      {
+        "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1798364911521
+      }
+    ],
+    "7.1 Update `MonthlyServicesViewComponent` (ts, html)": [
+      {
+        "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1798364911584
+      }
+    ],
+    "8. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1798364911650
+      }
+    ]
+  }
+}
