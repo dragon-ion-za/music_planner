@@ -1,10 +1,16 @@
+import moment from 'moment';
+
 import {
   CongregationSlotKey,
+  ImportOperation,
+  ImportPlan,
   ImportRow,
   ParseResult,
   RowIssue,
 } from '../models/schedule-import.model';
+import { Service } from '../models/service.model';
 import { parseCsv } from './csv.util';
+import { buildServicePayload, slotsFromService } from './service-form.util'; 
 
 export const CONGREGATION_COLUMNS: ReadonlyArray<{
   header: string;
@@ -193,4 +199,71 @@ export function dateRange(rows: ImportRow[]): { from: string; to: string } | nul
   }
   const dates = rows.map((r) => r.serviceDate).sort();
   return { from: dates[0], to: dates[dates.length - 1] };
+}
+
+const ORCHESTRA_CHOIR_KEYS = [
+  'orchestra1', 'orchestra2', 'orchestra3', 'orchestra4', 'orchestra5',
+  'choir1', 'choir2', 'choir3', 'choir4',
+];
+
+/** Matches rows to existing services by date and builds create/update operations. Pure. */
+export function planImport(
+  rows: ImportRow[],
+  existing: Service[],
+  knownSongs: ReadonlySet<string>
+): ImportPlan {
+  const byDate = new Map<string, Service[]>();
+  for (const s of existing) {
+    const list = byDate.get(s.serviceDate);
+    if (list) {
+      list.push(s);
+    } else {
+      byDate.set(s.serviceDate, [s]);
+    }
+  }
+
+  const operations: ImportOperation[] = [];
+  const skipped: RowIssue[] = [];
+
+  for (const row of rows) {
+    const unknown = CONGREGATION_COLUMNS
+      .map((c) => row.songs[c.slotKey])
+      .find((song): song is string => song !== null && !knownSongs.has(song));
+    if (unknown !== undefined) {
+      skipped.push({
+        rowNumber: row.rowNumber,
+        serviceDate: row.serviceDate,
+        message: `Unknown hymn ${unknown}`,
+      });
+      continue;
+    }
+
+    const matches = byDate.get(row.serviceDate) ?? [];
+    if (matches.length > 1) {
+      skipped.push({
+        rowNumber: row.rowNumber,
+        serviceDate: row.serviceDate,
+        message: 'Multiple services on this date',
+      });
+      continue;
+    }
+
+    const kept: Record<string, string> = matches.length === 1 ? slotsFromService(matches[0]) : {};
+    const slots: { slotKey: string; songNumber: string }[] = [];
+    for (const key of ORCHESTRA_CHOIR_KEYS) {
+      slots.push({ slotKey: key, songNumber: kept[key] ?? '' });
+    }
+    for (const c of CONGREGATION_COLUMNS) {
+      slots.push({ slotKey: c.slotKey, songNumber: row.songs[c.slotKey] ?? '' });
+    }
+    const payload = buildServicePayload(moment.utc(row.serviceDate, 'YYYY-MM-DD'), row.serviceType, slots);
+
+    operations.push(
+      matches.length === 1
+        ? { kind: 'update', rowNumber: row.rowNumber, serviceDate: row.serviceDate, serviceId: matches[0].id, payload }
+        : { kind: 'create', rowNumber: row.rowNumber, serviceDate: row.serviceDate, payload }
+    );
+  }
+
+  return { operations, skipped };
 }

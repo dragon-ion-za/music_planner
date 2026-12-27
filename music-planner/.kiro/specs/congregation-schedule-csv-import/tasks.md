@@ -54,7 +54,7 @@ Build the import bottom-up. First the models and pure parsing and planning funct
     - _Requirements: 2.5, 3.1, 4.1, 5.1, 9.5_
 
 - [ ] 3. Implement import planning
-  - [~] 3.1 Implement `planImport` in `services/schedule-import.util.ts`
+  - [-] 3.1 Implement `planImport` in `services/schedule-import.util.ts`
     - Skip rows with a song not in `knownSongs` (reason `Unknown hymn <number>`) and rows whose date matches more than one existing service
     - Zero matches gives a `create` with `null` in the nine orchestra and choir slots; one match gives an `update` carrying the service id and the existing orchestra and choir values from `slotsFromService`
     - Build payloads with `buildServicePayload` so they have 14 slots in template order; empty hymn cells become `null`
@@ -91,14 +91,14 @@ Build the import bottom-up. First the models and pure parsing and planning funct
     - No valid rows skips `getServices`
     - _Requirements: 1.4, 6.6, 7.3_
 
-- [ ] 6. Build the confirmation and summary dialogs
+- [x] 6. Build the confirmation and summary dialogs
   - [x] 6.1 Create `components/import-confirm-dialog/` (ts, html, css)
     - Standalone component with `MAT_DIALOG_DATA: ImportPreview`
     - Show counts to create, to update, skipped and rejected, and a scrollable list of rejected and skipped rows with row number and message
     - Cancel and Import buttons; Import is disabled when there are no operations; confirm closes with `true`
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5_
 
-  - [-] 6.2 Create `components/import-summary-dialog/` (ts, html, css)
+  - [x] 6.2 Create `components/import-summary-dialog/` (ts, html, css)
     - Standalone component with `MAT_DIALOG_DATA: ImportResult`
     - Show created, updated, skipped and failed counts, and list each skipped or failed date with its reason
     - _Requirements: 8.1, 8.3_
