@@ -1,0 +1,36 @@
+<h2 mat-dialog-title>Import Schedule</h2>
+<mat-dialog-content>
+  <ul class="counts">
+    <li class="count-create">{{ createCount }} to create</li>
+    <li class="count-update">{{ updateCount }} to update</li>
+    <li class="count-skipped">{{ skippedCount }} skipped</li>
+    <li class="count-rejected">{{ rejectedCount }} rejected</li>
+  </ul>
+
+  <p *ngIf="!hasOperations" class="no-ops">Nothing to import.</p>
+
+  <div *ngIf="hasIssues" class="issues">
+    <ng-container *ngIf="data.rejected.length > 0">
+      <h3 class="issues-header">Rejected rows</h3>
+      <ul class="issue-list rejected-list">
+        <li *ngFor="let issue of data.rejected; trackBy: trackByIssue">
+          <span class="row-number">Row {{ issue.rowNumber }}</span>
+          <span class="message">{{ issue.message }}</span>
+        </li>
+      </ul>
+    </ng-container>
+    <ng-container *ngIf="data.plan.skipped.length > 0">
+      <h3 class="issues-header">Skipped rows</h3>
+      <ul class="issue-list skipped-list">
+        <li *ngFor="let issue of data.plan.skipped; trackBy: trackByIssue">
+          <span class="row-number">Row {{ issue.rowNumber }}</span>
+          <span class="message">{{ issue.message }}</span>
+        </li>
+      </ul>
+    </ng-container>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button [mat-dialog-close]="false">Cancel</button>
+  <button mat-raised-button color="primary" [disabled]="!hasOperations" [mat-dialog-close]="true">Import</button>
+</mat-dialog-actions>

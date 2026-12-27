@@ -1,0 +1,50 @@
+.counts {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-weight: 500;
+}
+
+.no-ops {
+  margin: 8px 0;
+}
+
+.issues {
+  max-height: 260px;
+  overflow-y: auto;
+  min-width: 400px;
+}
+
+.issues-header {
+  margin: 12px 0 4px;
+  font-weight: 500;
+}
+
+.issue-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+}
+
+.issue-list li {
+  display: flex;
+  gap: 12px;
+  padding: 2px 0;
+}
+
+.row-number {
+  flex: 0 0 64px;
+  font-weight: 500;
+}
+
+.rejected-list .row-number {
+  color: #f44336;
+}
+
+.skipped-list .row-number {
+  color: #ff9800;
+}

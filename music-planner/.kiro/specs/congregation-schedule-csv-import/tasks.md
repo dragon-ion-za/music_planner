@@ -11,8 +11,8 @@ Build the import bottom-up. First the models and pure parsing and planning funct
   - Copy `.data/2027-congregation-schedule.csv` to `services/testdata/2027-congregation-schedule.csv` so tests do not depend on `.data/`, and make sure the test build can load it (or inline it in the spec as a string constant)
   - _Requirements: 4.4, 9.1, 9.2, 9.5_
 
-- [ ] 2. Implement CSV parsing functions
-  - [-] 2.1 Implement parsing in `services/schedule-import.util.ts`
+- [x] 2. Implement CSV parsing functions
+  - [x] 2.1 Implement parsing in `services/schedule-import.util.ts`
     - Export `CONGREGATION_COLUMNS`, `parseCsvDate`, `parseHymnCell`, `defaultServiceType`, `parseScheduleCsv` and `dateRange`
     - `parseCsvDate`: regex plus `Date.UTC`, fixed English month table, no time zone shift, reject non-calendar dates and weekday mismatches
     - `parseHymnCell`: regex `^\s*(?:\(v-\d+\)\s+)?EH\s+(\d+)\s*$` giving `E<n>`, blank gives `null`, verse number never captured
@@ -92,7 +92,7 @@ Build the import bottom-up. First the models and pure parsing and planning funct
     - _Requirements: 1.4, 6.6, 7.3_
 
 - [ ] 6. Build the confirmation and summary dialogs
-  - [~] 6.1 Create `components/import-confirm-dialog/` (ts, html, css)
+  - [-] 6.1 Create `components/import-confirm-dialog/` (ts, html, css)
     - Standalone component with `MAT_DIALOG_DATA: ImportPreview`
     - Show counts to create, to update, skipped and rejected, and a scrollable list of rejected and skipped rows with row number and message
     - Cancel and Import buttons; Import is disabled when there are no operations; confirm closes with `true`
