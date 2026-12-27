@@ -6,7 +6,7 @@ Build the import bottom-up. First the models and pure parsing and planning funct
 
 ## Tasks
 
-- [-] 1. Add import models and sample test data
+- [x] 1. Add import models and sample test data
   - Create `models/schedule-import.model.ts` with `CongregationSlotKey`, `ImportRow`, `RowIssue`, `ParseResult`, `ImportOperation`, `ImportPlan`, `ImportPreview` and `ImportResult` as in the design
   - Copy `.data/2027-congregation-schedule.csv` to `services/testdata/2027-congregation-schedule.csv` so tests do not depend on `.data/`, and make sure the test build can load it (or inline it in the spec as a string constant)
   - _Requirements: 4.4, 9.1, 9.2, 9.5_
