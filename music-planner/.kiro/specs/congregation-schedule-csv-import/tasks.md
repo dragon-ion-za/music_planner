@@ -73,8 +73,8 @@ Build the import bottom-up. First the models and pure parsing and planning funct
 - [x] 4. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 5. Implement `ScheduleImportService`
-  - [-] 5.1 Create `services/schedule-import.service.ts`
+- [x] 5. Implement `ScheduleImportService`
+  - [x] 5.1 Create `services/schedule-import.service.ts`
     - `readFile(file)` reads UTF-8 text and rejects on read error
     - `prepare(file)` reads, parses, calls `getServices` once with `dateRange` before any write, runs `planImport` with known songs from `src/assets/repertoire.json`, and returns an `ImportPreview`; file-level errors surface as `ScheduleImportFileError`; with no valid rows it skips `getServices`
     - `apply(plan)` runs operations in order with `concatMap`, catches errors per row, and builds an `ImportResult` including `plan.skipped`
@@ -109,7 +109,7 @@ Build the import bottom-up. First the models and pure parsing and planning funct
     - _Requirements: 7.1, 7.4, 7.5, 8.1, 8.3_
 
 - [ ] 7. Wire the import into the Monthly_View
-  - [~] 7.1 Update `MonthlyServicesViewComponent` (ts, html)
+  - [-] 7.1 Update `MonthlyServicesViewComponent` (ts, html)
     - Add an "Import CSV" toolbar button and a hidden `<input type="file" accept=".csv">`; clear the input value after each selection
     - Add an `importing` flag that disables the button and shows the existing spinner while preparing and applying
     - `onImportFileSelected`: call `prepare`, show a snackbar for file errors and read errors, open the confirm dialog, on confirm call `apply`, open the summary dialog, then reload the displayed month so conflict markers refresh; on cancel make no writes

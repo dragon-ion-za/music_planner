@@ -6,9 +6,11 @@
     ></app-month-navigator>
     <button mat-raised-button color="primary" (click)="openAddServiceDialog()">Add Service</button>
     <button mat-raised-button (click)="onExportClicked()" [disabled]="exportDisabled">Export CSV</button>
+    <button mat-raised-button (click)="importInput.click()" [disabled]="importDisabled">Import CSV</button>
+    <input #importInput type="file" accept=".csv" hidden (change)="onImportFileSelected($event)" />
   </div>
 
-  <mat-spinner *ngIf="loading" diameter="48" class="spinner"></mat-spinner>
+  <mat-spinner *ngIf="loading || importing" diameter="48" class="spinner"></mat-spinner>
 
   <div class="error-banner" *ngIf="authError">
     <p>{{ authErrorMessage || 'You are not authenticated. Please log in to view services.' }}</p>

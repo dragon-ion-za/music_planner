@@ -16,6 +16,10 @@ import { ServicesApiService } from './services/services-api.service';
 import { ConflictDetectionService } from './services/conflict-detection.service';
 import { SlotSwapService } from './services/slot-swap.service';
 import { CsvExportService, NoSongsScheduledError } from './services/csv-export.service';
+import { ScheduleImportService, ScheduleImportFileError } from './services/schedule-import.service';
+import { ImportConfirmDialogComponent } from './components/import-confirm-dialog/import-confirm-dialog.component';
+import { ImportSummaryDialogComponent } from './components/import-summary-dialog/import-summary-dialog.component';
+import { ImportPreview } from './models/schedule-import.model';
 import { buildServiceRows } from './services/service-rows.util';
 import { MonthNavigatorComponent } from './components/month-navigator/month-navigator.component';
 import { ServiceCardComponent } from './components/service-card/service-card.component';
@@ -52,6 +56,7 @@ export class MonthlyServicesViewComponent implements OnInit {
 
   loading = false;
   swapping = false;
+  importing = false;
   authError = false;
   authErrorMessage: string | null = null;
   error: string | null = null;
@@ -67,15 +72,71 @@ export class MonthlyServicesViewComponent implements OnInit {
     private snackBar: MatSnackBar,
     private cdr: ChangeDetectorRef,
     private dialog: MatDialog,
-    private csvExportService: CsvExportService
+    private csvExportService: CsvExportService,
+    private scheduleImportService: ScheduleImportService
   ) {}
 
   get exportDisabled(): boolean {
     return this.loading || this.displayServices.length === 0 || this.authError || !!this.error;
   }
 
-  onExportClicked(): void {
-    try {
+  get importDisabled(): boolean {
+    return this.importing || this.loading;
+  }
+
+  onImportFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    // Clear so selecting the same file again fires another change event.
+    input.value = '';
+    if (!file || this.importing) return;
+
+    this.importing = true;
+    this.scheduleImportService.prepare(file).subscribe({
+      next: (preview: ImportPreview) => {
+        this.importing = false;
+        this.confirmAndApply(preview);
+      },
+      error: (err: unknown) => {
+        this.importing = false;
+        const message = err instanceof ScheduleImportFileError
+          ? err.message
+          : 'Failed to read the import file. Please try again.';
+        this.snackBar.open(message, 'Dismiss', { duration: 6000 });
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  private confirmAndApply(preview: ImportPreview): void {
+    const confirmRef = this.dialog.open(ImportConfirmDialogComponent, {
+      width: '700px',
+      disableClose: true,
+      data: preview
+    });
+    confirmRef.afterClosed().subscribe(confirmed => {
+      if (confirmed !== true) return; // cancel: no writes
+      this.importing = true;
+      this.scheduleImportService.apply(preview.plan, preview.rejected.length).subscribe({
+        next: result => {
+          this.importing = false;
+          const summaryRef = this.dialog.open(ImportSummaryDialogComponent, {
+            width: '700px',
+            data: result
+          });
+          summaryRef.afterClosed().subscribe(() => this.loadServices(this.selectedMonth));
+          this.cdr.detectChanges();
+        },
+        error: () => {
+          this.importing = false;
+          this.snackBar.open('Import failed. Please try again.', 'Dismiss', { duration: 6000 });
+          this.loadServices(this.selectedMonth);
+        }
+      });
+    });
+  }
+
+  onExportClicked(): void {    try {
       const { fileName } = this.csvExportService.exportToCsv(this.displayServices, this.selectedMonth);
       this.snackBar.open(`Exported ${fileName}`, 'Dismiss', { duration: 4000 });
     } catch (e) {
