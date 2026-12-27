@@ -92,13 +92,13 @@ Build the import bottom-up. First the models and pure parsing and planning funct
     - _Requirements: 1.4, 6.6, 7.3_
 
 - [ ] 6. Build the confirmation and summary dialogs
-  - [-] 6.1 Create `components/import-confirm-dialog/` (ts, html, css)
+  - [x] 6.1 Create `components/import-confirm-dialog/` (ts, html, css)
     - Standalone component with `MAT_DIALOG_DATA: ImportPreview`
     - Show counts to create, to update, skipped and rejected, and a scrollable list of rejected and skipped rows with row number and message
     - Cancel and Import buttons; Import is disabled when there are no operations; confirm closes with `true`
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5_
 
-  - [~] 6.2 Create `components/import-summary-dialog/` (ts, html, css)
+  - [-] 6.2 Create `components/import-summary-dialog/` (ts, html, css)
     - Standalone component with `MAT_DIALOG_DATA: ImportResult`
     - Show created, updated, skipped and failed counts, and list each skipped or failed date with its reason
     - _Requirements: 8.1, 8.3_

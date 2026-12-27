@@ -23,6 +23,11 @@
         "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
         "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
         "timestamp": 1798365672361
+      },
+      {
+        "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1798369455742
       }
     ],
     "3.1 Implement `planImport` in `services/schedule-import.util.ts`": [
@@ -51,6 +56,16 @@
         "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
         "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
         "timestamp": 1798364911428
+      },
+      {
+        "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1798369459762
+      },
+      {
+        "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1798372974537
       }
     ],
     "6.2 Create `components/import-summary-dialog/` (ts, html, css)": [
@@ -58,6 +73,11 @@
         "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
         "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
         "timestamp": 1798364911521
+      },
+      {
+        "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1798372974818
       }
     ],
     "7.1 Update `MonthlyServicesViewComponent` (ts, html)": [
@@ -72,6 +92,13 @@
         "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
         "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
         "timestamp": 1798364911650
+      }
+    ],
+    "2. Implement CSV parsing functions": [
+      {
+        "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1798369455845
       }
     ]
   }

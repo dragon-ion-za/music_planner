@@ -1,0 +1,33 @@
+<h2 mat-dialog-title>Import Summary</h2>
+<mat-dialog-content>
+  <ul class="counts">
+    <li class="count-created">{{ createdCount }} created</li>
+    <li class="count-updated">{{ updatedCount }} updated</li>
+    <li class="count-skipped">{{ skippedCount }} skipped</li>
+    <li class="count-failed">{{ failedCount }} failed</li>
+  </ul>
+
+  <div *ngIf="hasIssues" class="issues">
+    <ng-container *ngIf="data.failed.length > 0">
+      <h3 class="issues-header">Failed</h3>
+      <ul class="issue-list failed-list">
+        <li *ngFor="let issue of data.failed; trackBy: trackByIssue">
+          <span class="date">{{ issueLabel(issue) }}</span>
+          <span class="message">{{ issue.message }}</span>
+        </li>
+      </ul>
+    </ng-container>
+    <ng-container *ngIf="data.skipped.length > 0">
+      <h3 class="issues-header">Skipped</h3>
+      <ul class="issue-list skipped-list">
+        <li *ngFor="let issue of data.skipped; trackBy: trackByIssue">
+          <span class="date">{{ issueLabel(issue) }}</span>
+          <span class="message">{{ issue.message }}</span>
+        </li>
+      </ul>
+    </ng-container>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-raised-button color="primary" mat-dialog-close>Close</button>
+</mat-dialog-actions>
