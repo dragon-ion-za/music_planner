@@ -12,7 +12,7 @@ Build the import bottom-up. First the models and pure parsing and planning funct
   - _Requirements: 4.4, 9.1, 9.2, 9.5_
 
 - [ ] 2. Implement CSV parsing functions
-  - [~] 2.1 Implement parsing in `services/schedule-import.util.ts`
+  - [-] 2.1 Implement parsing in `services/schedule-import.util.ts`
     - Export `CONGREGATION_COLUMNS`, `parseCsvDate`, `parseHymnCell`, `defaultServiceType`, `parseScheduleCsv` and `dateRange`
     - `parseCsvDate`: regex plus `Date.UTC`, fixed English month table, no time zone shift, reject non-calendar dates and weekday mismatches
     - `parseHymnCell`: regex `^\s*(?:\(v-\d+\)\s+)?EH\s+(\d+)\s*$` giving `E<n>`, blank gives `null`, verse number never captured
