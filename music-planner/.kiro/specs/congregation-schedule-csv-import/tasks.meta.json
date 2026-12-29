@@ -125,6 +125,11 @@
         "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
         "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
         "timestamp": 1798374080680
+      },
+      {
+        "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1798375209347
       }
     ],
     "8. Final checkpoint - Ensure all tests pass": [
@@ -132,6 +137,16 @@
         "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
         "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
         "timestamp": 1798364911650
+      },
+      {
+        "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1798375212759
+      },
+      {
+        "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1798375238591
       }
     ],
     "2. Implement CSV parsing functions": [
@@ -160,6 +175,13 @@
         "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
         "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
         "timestamp": 1798374077224
+      }
+    ],
+    "7. Wire the import into the Monthly_View": [
+      {
+        "executionId": "40dfd442-bfff-4485-a677-078b07c606aa",
+        "chatSessionId": "sess_f47c4f0c-4ebd-4388-8eb5-4ff3c21a241d",
+        "timestamp": 1798375209459
       }
     ]
   }

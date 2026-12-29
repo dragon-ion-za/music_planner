@@ -108,8 +108,8 @@ Build the import bottom-up. First the models and pure parsing and planning funct
     - Summary dialog shows counts and lists affected dates with reasons
     - _Requirements: 7.1, 7.4, 7.5, 8.1, 8.3_
 
-- [ ] 7. Wire the import into the Monthly_View
-  - [-] 7.1 Update `MonthlyServicesViewComponent` (ts, html)
+- [x] 7. Wire the import into the Monthly_View
+  - [x] 7.1 Update `MonthlyServicesViewComponent` (ts, html)
     - Add an "Import CSV" toolbar button and a hidden `<input type="file" accept=".csv">`; clear the input value after each selection
     - Add an `importing` flag that disables the button and shows the existing spinner while preparing and applying
     - `onImportFileSelected`: call `prepare`, show a snackbar for file errors and read errors, open the confirm dialog, on confirm call `apply`, open the summary dialog, then reload the displayed month so conflict markers refresh; on cancel make no writes
@@ -122,7 +122,7 @@ Build the import bottom-up. First the models and pure parsing and planning funct
     - Month reloads after the summary closes
     - _Requirements: 1.1, 1.2, 1.4, 1.5, 7.3, 8.2, 8.4_
 
-- [~] 8. Final checkpoint - Ensure all tests pass
+- [x] 8. Final checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes
